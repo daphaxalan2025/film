@@ -22,7 +22,7 @@ public class kbuytic extends javax.swing.JFrame {
     private boolean isHovering = false;
 
     public kbuytic(int movieId) {
-         if (!UserSession.requireLogin(this)) return;
+         //if (!UserSession.requireLogin(this)) return;
         initComponents();
     description.setLineWrap(true);
     description.setWrapStyleWord(true);
@@ -53,7 +53,7 @@ try {
     }
     
     public kbuytic() {
-         if (!UserSession.requireLogin(this)) return;
+         //if (!UserSession.requireLogin(this)) return;
         initComponents();
 
     }
@@ -330,11 +330,29 @@ private void sendConsentRequest(int kidId, int movieId) {
             }
         });
         jPanel3.add(buyticss, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 520, 150, -1));
+
+        title.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        title.setForeground(new java.awt.Color(255, 255, 255));
         jPanel3.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 60, 230, 30));
-        jPanel3.add(genre, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 320, 60, 40));
-        jPanel3.add(duration, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 360, 60, 40));
-        jPanel3.add(rating, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 400, 60, 40));
+
+        genre.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        genre.setForeground(new java.awt.Color(255, 255, 255));
+        jPanel3.add(genre, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 310, 60, 50));
+
+        duration.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        duration.setForeground(new java.awt.Color(255, 255, 255));
+        jPanel3.add(duration, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 350, 60, 50));
+
+        rating.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        rating.setForeground(new java.awt.Color(255, 255, 255));
+        jPanel3.add(rating, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 390, 60, 50));
+
+        releasedate.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        releasedate.setForeground(new java.awt.Color(255, 255, 255));
         jPanel3.add(releasedate, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 60, 90, 30));
+
+        status.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        status.setForeground(new java.awt.Color(255, 255, 255));
         jPanel3.add(status, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 60, 70, 30));
 
         jButton1.setText("Choose a movie first");
@@ -349,7 +367,10 @@ private void sendConsentRequest(int kidId, int movieId) {
         jLabel11.setForeground(new java.awt.Color(255, 255, 255));
         jLabel11.setText("Price");
         jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 450, -1, -1));
-        jPanel3.add(price, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 440, 60, 40));
+
+        price.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        price.setForeground(new java.awt.Color(255, 255, 255));
+        jPanel3.add(price, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 430, 60, 50));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/arrow_18437682.png"))); // NOI18N
         jLabel2.setOpaque(true);

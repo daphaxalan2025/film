@@ -1,11 +1,12 @@
 /dist/
 # Movie files (IGNORE THESE)
 videos/
-movies/
-trailers/
 
 # Video formats (extra safety)
-*.mp4
 *.mov
 *.mkv
 *.avi
+
+/build/
+/dist/
+*.class

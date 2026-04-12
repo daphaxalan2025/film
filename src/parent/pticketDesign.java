@@ -244,7 +244,6 @@ private void printTicket() {
         jPanel1.add(qrcode2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 90, 80));
 
         seatnum.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        seatnum.setForeground(new java.awt.Color(255, 255, 255));
         seatnum.setOpaque(true);
         jPanel1.add(seatnum, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 180, 90, 20));
 
@@ -252,7 +251,6 @@ private void printTicket() {
         jPanel1.add(Ticketcode, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 130, 20));
 
         tickettype.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        tickettype.setForeground(new java.awt.Color(255, 255, 255));
         tickettype.setOpaque(true);
         jPanel1.add(tickettype, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 130, 90, 20));
 
@@ -280,12 +278,10 @@ private void printTicket() {
         jPanel1.add(ticketcode2, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 100, 130, 20));
 
         title.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        title.setForeground(new java.awt.Color(255, 255, 255));
         title.setOpaque(true);
         jPanel1.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 130, 160, 20));
 
         date.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        date.setForeground(new java.awt.Color(255, 255, 255));
         date.setOpaque(true);
         jPanel1.add(date, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 130, 70, 20));
 
@@ -295,7 +291,6 @@ private void printTicket() {
         jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 210, -1, -1));
 
         location.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        location.setForeground(new java.awt.Color(255, 255, 255));
         location.setOpaque(true);
         jPanel1.add(location, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 230, 160, 20));
 
@@ -309,7 +304,6 @@ private void printTicket() {
         jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 160, -1, -1));
 
         cine_name.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        cine_name.setForeground(new java.awt.Color(255, 255, 255));
         cine_name.setOpaque(true);
         jPanel1.add(cine_name, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 180, 160, 20));
 
@@ -329,7 +323,6 @@ private void printTicket() {
         jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 70, -1, -1));
 
         expirydate.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        expirydate.setForeground(new java.awt.Color(255, 255, 255));
         expirydate.setOpaque(true);
         jPanel1.add(expirydate, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 180, 70, 20));
 
@@ -347,12 +340,11 @@ private void printTicket() {
         jPanel1.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 700, 10));
 
         start_time.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        start_time.setForeground(new java.awt.Color(255, 255, 255));
         start_time.setOpaque(true);
         jPanel1.add(start_time, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 230, 90, 20));
 
         end_time.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        end_time.setForeground(new java.awt.Color(255, 255, 255));
+        end_time.setOpaque(true);
         jPanel1.add(end_time, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 230, 70, 20));
 
         jLabel14.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
@@ -366,7 +358,6 @@ private void printTicket() {
         jPanel1.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, -1, -1));
 
         hallnum.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        hallnum.setForeground(new java.awt.Color(255, 255, 255));
         hallnum.setOpaque(true);
         jPanel1.add(hallnum, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 260, 90, 20));
 

@@ -18,11 +18,22 @@ public class childacc extends javax.swing.JFrame {
         if (!UserSession.requireLogin(this)) return;
         initComponents();
         db = new config();
+        initUGender();
         loadChildAccounts();
         setupTableSelection();
-
+        
     }
 
+        private void initUGender(){
+        try {
+            ugender.removeAllItems();
+            ugender.addItem("Male");
+           ugender.addItem("Female");
+            ugender.addItem("Other");
+        } catch (Exception e) {
+            System.out.println("Error initializing gender: " + e.getMessage());
+        }
+    }
     private void loadChildAccounts() {
         viewingPending = false;
 

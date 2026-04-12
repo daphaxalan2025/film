@@ -109,27 +109,27 @@ String aboutText = "Welcome to CINEMAWAVE\n"
 
         jLabel7.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("FACEBOOK");
+        jLabel7.setText("FACEBOOK: CinemaWave Official");
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 280, -1, -1));
 
         jLabel8.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel8.setText("INSTAGRAM");
+        jLabel8.setText("INSTAGRAM: @cinemawave.ph");
         jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 310, -1, -1));
 
         jLabel9.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("X(TWITTER)");
+        jLabel9.setText("X(TWITTER): @CinemaWavePH");
         jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 280, -1, 10));
 
         jLabel10.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel10.setText("GMAIL");
+        jLabel10.setText("GMAIL: cinemawave.official@gmail.comL");
         jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 300, -1, -1));
 
         jLabel11.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel11.setText("TIKTOK");
+        jLabel11.setText("TIKTOK: @CinemaWave.Official");
         jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 280, -1, -1));
 
         feedback.setColumns(20);

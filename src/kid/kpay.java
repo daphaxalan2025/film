@@ -514,8 +514,8 @@ String seatValue = ticketType.equalsIgnoreCase("Online") ? "N/A" : seatNum;
 
             // ONLINE TABLE
             if (ticketType.equalsIgnoreCase("Online")) {
-                String onlineSql = "INSERT INTO tbl_online (u_id, mid, sid, tid, status) VALUES (?, ?, ?, ?, 'Unused')";
-                db.addRecord(onlineSql, u_idVal, movieId, screeningId, tidVal, status);
+String onlineSql = "INSERT INTO tbl_online (u_id, mid, sid, tid, status) VALUES (?, ?, ?, ?, ?)";
+db.addRecord(onlineSql, u_idVal, movieId, screeningId, tidVal, "Unused");
             }
 
             JOptionPane.showMessageDialog(this, "Payment Submitted!");

@@ -22,7 +22,7 @@ public class pbuytic extends javax.swing.JFrame {
     private boolean isHovering = false;
 
     public pbuytic(int movieId) {
-      if (!UserSession.requireLogin(this)) return;
+      //if (!UserSession.requireLogin(this)) return;
         initComponents();
             // ✅ ADD IT HERE (RIGHT AFTER initComponents)
     description.setLineWrap(true);
@@ -270,27 +270,27 @@ try {
 
         title.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         title.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 70, 260, 40));
+        jPanel3.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, 260, 50));
 
         genre.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         genre.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(genre, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 330, 50, 40));
+        jPanel3.add(genre, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 320, 50, 50));
 
         duration.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         duration.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(duration, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 370, 50, 40));
+        jPanel3.add(duration, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 360, 50, 50));
 
         rating.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         rating.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(rating, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 410, 50, 40));
+        jPanel3.add(rating, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 400, 50, 50));
 
         releasedate.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         releasedate.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(releasedate, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 70, 90, 40));
+        jPanel3.add(releasedate, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 60, 90, 50));
 
         status.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         status.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(status, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 70, 70, 40));
+        jPanel3.add(status, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 60, 70, 50));
 
         jButton1.setText("Choose a movie first");
         jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -307,7 +307,7 @@ try {
 
         price.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         price.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel3.add(price, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 450, 50, 40));
+        jPanel3.add(price, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 440, 50, 50));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/arrow_18437682.png"))); // NOI18N
         jLabel2.setOpaque(true);
@@ -348,7 +348,6 @@ try {
         description.setBackground(new java.awt.Color(204, 204, 204));
         description.setColumns(20);
         description.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
-        description.setForeground(new java.awt.Color(255, 255, 255));
         description.setRows(5);
         description.setOpaque(false);
         jScrollPane1.setViewportView(description);
@@ -417,20 +416,19 @@ String sql = "SELECT sid FROM tbl_screening WHERE mid = ? " +
         code, UserSession.getCurrentUserId()
     );
 
-    if (result.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Invalid ticket!");
-        return;
-    }
+if (result.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "Invalid ticket!");
+    return;
+}
 
-    if (!result.get(0).get("status").toString().equals("Used")) {
-        JOptionPane.showMessageDialog(this, "Ticket already used!");
-        return;
-    }
+if (result.get(0).get("status").toString().equals("Used")) {
+    JOptionPane.showMessageDialog(this, "Ticket already used!");
+    return;
+}
 
-    if(!result.isEmpty()){
-    new pwatch(code).setVisible(true);
-    this.dispose();
-    }
+// valid ticket → proceed
+new pwatch(code).setVisible(true);
+this.dispose();
 
     }//GEN-LAST:event_watchnowMouseClicked
 

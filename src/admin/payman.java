@@ -10,6 +10,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.List;
 import java.util.Map;
+import parent.pbrowse;
 
 
 public class payman extends javax.swing.JFrame {
@@ -350,43 +351,16 @@ String query = searchbox.getText();
     }//GEN-LAST:event_jLabel6MouseClicked
 
     private void addMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addMouseClicked
-
-    if (!validateFields()) return;
-
-        int tidVal = Integer.parseInt(tid.getText());
-
-        // ✅ DUPLICATE BLOCK
-        if (isDuplicatePayment(tidVal)) {
-            JOptionPane.showMessageDialog(this, "Payment already exists for this Ticket ID!");
-            return;
-        }
-
-        int total = computeTotal();
-
-        String sql = "INSERT INTO tbl_payments (u_id, tid, amt, process_fee, total_amt, pay_met, pay_stat, pay_date, exdate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-        db.addRecord(sql,
-                Integer.parseInt(u_id.getText()),
-                tidVal,
-                Integer.parseInt(amt.getText()),
-                Integer.parseInt(processing_amt.getText()),
-                total,
-                pay_met.getSelectedItem().toString(),
-                pay_stat.getSelectedItem().toString(),
-                pay_date.getText(),
-                exdate.getText().isEmpty() ? null : exdate.getText()
-        );
-
-        JOptionPane.showMessageDialog(this, "Payment Added!");
+     pbrowse pb = new pbrowse();
+     pb.setVisible(true);
+     this.dispose();
         
-         activitylogger.log(
+    activitylogger.log(
     UserSession.getCurrentUserId(),
     UserSession.getCurrentUserType(),
     "ADD PAYMENT",
     "Payment details are recorded"
 );
-        displayPayments();
-        clearFields();
 
     }//GEN-LAST:event_addMouseClicked
 

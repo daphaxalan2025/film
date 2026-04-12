@@ -554,9 +554,27 @@ String seatValue = ticketType.equalsIgnoreCase("Online") ? "N/A" : seatNum;
             } 
             else if (utype.equalsIgnoreCase("kid")) {
                 new kmytic().setVisible(true);
-            } 
-            else if (utype.equalsIgnoreCase("admin")) {
+            } else if (utype.equalsIgnoreCase("admin")) {
+    
+            String[] options = {"Ticket Management", "Payment Management"};
+
+            int choice = JOptionPane.showOptionDialog(
+                this,
+                "Where do you want to go?",
+                "Admin Navigation",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+            );
+
+            if (choice == 0) {
                 new ticketman().setVisible(true);
+            } else if (choice == 1) {
+                new payman().setVisible(true);
+            }
+
             } 
             else {
                 JOptionPane.showMessageDialog(this, "Unknown user type!");

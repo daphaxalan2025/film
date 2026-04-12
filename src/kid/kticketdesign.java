@@ -231,7 +231,6 @@ private void printTicket() {
         jPanel1.add(qrcode2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 90, 90));
 
         seatnum.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        seatnum.setForeground(new java.awt.Color(255, 255, 255));
         seatnum.setOpaque(true);
         jPanel1.add(seatnum, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 180, 80, 20));
 
@@ -239,7 +238,6 @@ private void printTicket() {
         jPanel1.add(Ticketcode, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 130, 30));
 
         tickettype.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        tickettype.setForeground(new java.awt.Color(255, 255, 255));
         tickettype.setOpaque(true);
         jPanel1.add(tickettype, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 130, 80, 20));
 
@@ -272,7 +270,6 @@ private void printTicket() {
         jPanel1.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 130, 160, 20));
 
         date.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        date.setForeground(new java.awt.Color(255, 255, 255));
         date.setOpaque(true);
         jPanel1.add(date, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 130, 70, 20));
 
@@ -315,7 +312,6 @@ private void printTicket() {
         jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 70, -1, -1));
 
         expirydate.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        expirydate.setForeground(new java.awt.Color(255, 255, 255));
         expirydate.setOpaque(true);
         jPanel1.add(expirydate, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 180, 70, 20));
 
@@ -353,13 +349,12 @@ private void printTicket() {
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 210, -1, -1));
 
         start_time.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        start_time.setForeground(new java.awt.Color(255, 255, 255));
         start_time.setOpaque(true);
         jPanel1.add(start_time, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 230, 80, 20));
 
         end_time.setFont(new java.awt.Font("Times New Roman", 1, 11)); // NOI18N
-        end_time.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel1.add(end_time, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 240, 70, 20));
+        end_time.setOpaque(true);
+        jPanel1.add(end_time, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 230, 70, 20));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newbluebackground.png"))); // NOI18N
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 700, 240));
