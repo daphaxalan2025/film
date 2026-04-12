@@ -1,0 +1,292 @@
+
+package kid;
+
+import config.activitylogger;
+import config.config;
+import java.util.List;
+import java.util.Map;
+import javax.swing.JOptionPane;
+import parent.pticketDesign;
+import session.UserSession;
+
+public class kmytic extends javax.swing.JFrame {
+
+   private config db;
+   
+    public kmytic() {
+         if (!UserSession.requireLogin(this)) return;
+        initComponents();
+        this.db = new config();
+        displayMyTickets();
+        
+        // Add mouse listener for table clicks
+        tbl_ktichis.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tableMouseClicked(evt);
+            }
+        });
+        
+        // Add action listeners for search and refresh
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                searchMouseClicked(evt);
+            }
+        });
+        
+        refresh.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                refreshMouseClicked(evt);
+            }
+        });
+        
+        searchbox.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                filterTickets();
+            }
+        });
+
+    }
+
+     public void displayMyTickets() {
+        try {
+            String sql = "SELECT t.ticketcode, m.title, p.pay_stat, p.exdate " +
+                         "FROM tbl_tickets t " +
+                         "JOIN tbl_movies m ON t.mid = m.mid " +
+                         "JOIN tbl_payments p ON t.tid = p.tid " +
+                         "WHERE t.u_id = ? " +
+                         "ORDER BY p.pay_date DESC";
+            
+            db.displayDataPrepared(sql, tbl_ktichis, UserSession.getCurrentUserId());
+        } catch (Exception e) {
+            System.out.println("Error displaying tickets: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Error loading tickets: " + e.getMessage());
+        }
+    }
+    
+    private void filterTickets() {
+        String searchText = searchbox.getText().trim().toLowerCase();
+        try {
+            String sql = "SELECT t.ticketcode, m.title, p.pay_stat, p.exdate " +
+                         "FROM tbl_tickets t " +
+                         "JOIN tbl_movies m ON t.mid = m.mid " +
+                         "JOIN tbl_payments p ON t.tid = p.tid " +
+                         "WHERE t.u_id = ? AND LOWER(m.title) LIKE ? " +
+                         "ORDER BY p.pay_date DESC";
+            
+            db.displayDataPrepared(sql, tbl_ktichis, UserSession.getCurrentUserId(), "%" + searchText + "%");
+        } catch (Exception e) {
+            System.out.println("Error filtering tickets: " + e.getMessage());
+        }
+    }
+    
+private void tableMouseClicked(java.awt.event.MouseEvent evt) {
+        int row = tbl_ktichis.getSelectedRow();
+        if (row < 0) return;
+        
+        String status = tbl_ktichis.getValueAt(row, 2).toString();
+        String tCode = tbl_ktichis.getValueAt(row, 0).toString();
+
+        if (status.equalsIgnoreCase("Paid")) {
+            kticketdesign view = new kticketdesign(tCode); 
+            view.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Your payment is still being processed by Admin.");
+        }
+        
+                 activitylogger.log(
+    UserSession.getCurrentUserId(),
+    UserSession.getCurrentUserType(),
+    "SELECTED A TICKET",
+    "Viewed ticket details"
+); 
+     }
+    private void openTicketView(String tCode) {
+        try {
+            // Check if it's online or physical ticket
+            String typeSql = "SELECT ticket_type FROM tbl_tickets WHERE ticketcode = ?";
+            List<Map<String, Object>> typeResult = db.fetchRecords(typeSql, tCode);
+            
+            if (!typeResult.isEmpty()) {
+                String ticketType = typeResult.get(0).get("ticket_type").toString();
+                if (ticketType.equals("Online")) {
+                    konlineticket view = new konlineticket(tCode);
+                    view.setVisible(true);
+                } else {
+                    kticketdesign view = new kticketdesign(tCode);
+                    view.setVisible(true);
+                }
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "Ticket not found.");
+            }
+        } catch (Exception e) {
+            System.out.println("Error opening ticket view: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Error opening ticket: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel3 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tbl_ktichis = new javax.swing.JTable();
+        jLabel2 = new javax.swing.JLabel();
+        searchbox = new javax.swing.JTextField();
+        search = new javax.swing.JLabel();
+        jLabel75 = new javax.swing.JLabel();
+        refresh = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel3.setBackground(new java.awt.Color(215, 173, 79));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setText("My Tickets:");
+        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, -1, -1));
+
+        tbl_ktichis.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        tbl_ktichis.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbl_ktichisMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tbl_ktichis);
+
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 810, 310));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/glass_10092841-removebg-preview.png"))); // NOI18N
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 90, -1, -1));
+
+        searchbox.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                searchboxKeyTyped(evt);
+            }
+        });
+        jPanel3.add(searchbox, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 80, 190, 40));
+
+        search.setText("Search");
+        search.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                searchMouseClicked(evt);
+            }
+        });
+        jPanel3.add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 120, -1, 20));
+
+        jLabel75.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/arrow_18437682.png"))); // NOI18N
+        jLabel75.setOpaque(true);
+        jLabel75.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel75MouseClicked(evt);
+            }
+        });
+        jPanel3.add(jLabel75, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, -1, -1));
+
+        refresh.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/refresh-arrow.png"))); // NOI18N
+        refresh.setOpaque(true);
+        refresh.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                refreshMouseClicked(evt);
+            }
+        });
+        jPanel3.add(refresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 30, -1, -1));
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newbluebackground.png"))); // NOI18N
+        jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 850, -1));
+
+        pack();
+        setLocationRelativeTo(null);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jLabel75MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel75MouseClicked
+  kiddash kd = new kiddash();
+        kd.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabel75MouseClicked
+
+    private void tbl_ktichisMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbl_ktichisMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tbl_ktichisMouseClicked
+
+    private void refreshMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_refreshMouseClicked
+        displayMyTickets();
+        searchbox.setText("");       
+    }//GEN-LAST:event_refreshMouseClicked
+
+    private void searchMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_searchMouseClicked
+      filterTickets();
+    }//GEN-LAST:event_searchMouseClicked
+
+    private void searchboxKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchboxKeyTyped
+    filterTickets();
+    }//GEN-LAST:event_searchboxKeyTyped
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(kmytic.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(kmytic.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(kmytic.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(kmytic.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new kmytic().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel75;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel refresh;
+    private javax.swing.JLabel search;
+    private javax.swing.JTextField searchbox;
+    private javax.swing.JTable tbl_ktichis;
+    // End of variables declaration//GEN-END:variables
+}
